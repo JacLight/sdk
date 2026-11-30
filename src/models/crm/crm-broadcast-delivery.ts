@@ -91,6 +91,14 @@ export const BroadcastDeliverySchema = () => {
         description: 'Message ID from SendGrid/Mailgun/SES/Twilio',
         group: 'delivery',
       },
+      // The Message-ID header the email went out with (lowercase, no angle brackets): a reply names it
+      // in In-Reply-To / References. Not always the provider's id above (SES, SendGrid differ).
+      internetMessageIds: {
+        type: 'array',
+        title: 'Email Message-ID',
+        items: { type: 'string' },
+        group: 'delivery',
+      },
       provider: {
         type: 'string',
         title: 'Provider',

@@ -106,13 +106,14 @@ export const SFInvoiceSchema = () => {
       invoiceDate: {
         type: 'string',
         format: 'date',
-        default: '{{fn:new Date().toLocaleDateString()}}',
+        default: '{{fn:new Date().toISOString().slice(0, 10)}}',
         group: 'date',
       },
       dueDate: {
         type: 'string',
         format: 'date',
-        default: '{{fn:new Date().toLocaleDateString()}}',
+        // A plain YYYY-MM-DD: a locale date ("5/15/2026") cannot be read back reliably (overdue checks, sorting).
+        default: '{{fn:new Date().toISOString().slice(0, 10)}}',
         group: 'date',
       },
       paymentDate: {
@@ -173,6 +174,14 @@ export const SFInvoiceSchema = () => {
               },
             },
             price: { type: 'number', readOnly: true },
+            // A catalogue line (sku) is priced by the server as the invoice's customer while the
+            // invoice is a draft or quote: price list, then benefits. The price before that, and
+            // what set it (e.g. the price list's name).
+            originalPrice: { type: 'number', readOnly: true, hideIn: ['table'] },
+            priceRule: { type: 'string', readOnly: true, hideIn: ['table'] },
+            // Staff set this line's price by hand: the server keeps it and leaves the line out of
+            // price lists, benefits and discount codes.
+            priceOverride: { type: 'boolean', hideIn: ['table'] },
             quantity: {
               type: 'number',
               editable: true,
@@ -208,6 +217,8 @@ export const SFInvoiceSchema = () => {
         fn: 'data.products.reduce((acc, item) => acc + (item.amount || 0), 0)',
         format: 'currency',
       },
+      // The invoice's discounts in total (the sum of `discounts`, capped at the subtotal). Sent
+      // alone on a write, it is read as a staff discount of that amount.
       discount: {
         type: 'string',
         group: 'discount',
@@ -216,6 +227,37 @@ export const SFInvoiceSchema = () => {
       discountCode: {
         type: 'string',
         group: 'discount',
+      },
+      // A discount staff give by hand: an amount or a percent of what is left after the other
+      // discounts, with the reason. The server turns it into a `discounts` row.
+      staffDiscount: {
+        type: 'object',
+        group: 'discount',
+        properties: {
+          amount: { type: 'number' },
+          percent: { type: 'number' },
+          reason: { type: 'string' },
+        },
+      },
+      // Every discount on the invoice, worked out by the server while it is a draft or quote, the
+      // way checkout does: automatic promotions, the code, the staff discount. `discount` is their total.
+      discounts: {
+        type: 'array',
+        readOnly: true,
+        group: 'discount',
+        items: {
+          type: 'object',
+          properties: {
+            discountId: { type: 'string' },
+            code: { type: 'string' },
+            name: { type: 'string' },
+            amount: { type: 'number' },
+            type: { type: 'string' },
+            percent: { type: 'number' },
+            reason: { type: 'string' },
+            by: { type: 'string' },
+          },
+        },
       },
       tax: {
         type: 'string',

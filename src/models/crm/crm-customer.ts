@@ -249,6 +249,30 @@ export const CustomerSchema = () => {
         group: 'lead',
       },
 
+      // How the contact came to be and who sent them. Set by the server when the contact is made;
+      // automations narrow "Contact created" by them.
+      source: {
+        type: 'string',
+        title: 'Made by',
+        description: 'How this contact came to be: signup, staff, import, checkout, chat, lead, employee, shared-account, reservation, gift-card …',
+        readOnly: true,
+        'x-control': 'label',
+        group: 'lead',
+      },
+      referral: {
+        type: 'object',
+        title: 'Referred by',
+        description: 'The affiliate referral the contact signed up with (checked against an active affiliate).',
+        readOnly: true,
+        hidden: true,
+        properties: {
+          code: { type: 'string' },
+          affiliateId: { type: 'string' },
+          affiliate: { type: 'string' },
+          program: { type: 'string' },
+        },
+      },
+
       // ========== ARRAYS (Full Width - No Group) ==========
 
       benefits: {

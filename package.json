@@ -1,5 +1,5 @@
 {
-  "version": "0.149.2",
+  "version": "0.149.6",
   "license": "MIT",
   "main": "dist/index.js",
   "typings": "dist/index.d.ts",

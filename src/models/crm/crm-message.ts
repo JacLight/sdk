@@ -249,6 +249,23 @@ export const MessageSchema = () => {
         type: 'string',
         hidden: true,
       },
+      // Email sent: the Message-ID each recipient's email went out with (lowercase, no angle brackets).
+      // A reply names one in In-Reply-To / References, which is how it is known as an answer to this email.
+      internetMessageIds: {
+        type: 'array',
+        items: { type: 'string' },
+        hidden: true,
+      },
+      // Email received: the Message-ID of the email it answers (In-Reply-To), and the thread before it (References).
+      inReplyTo: {
+        type: 'string',
+        hidden: true,
+      },
+      references: {
+        type: 'array',
+        items: { type: 'string' },
+        hidden: true,
+      },
       context: {
         type: 'array',
         'x-control': ControlType.table,
