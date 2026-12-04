@@ -575,6 +575,8 @@ export const SettingSchema = () => {
       // Studio use-case layout (Configuration › Studio layout): the apps put first in the Studio sidebar.
       // `useCase` names an entry of STUDIO_USE_CASES (types/studio-use-cases.ts); `items` are the apps
       // kept for this business (`<sidebar group>/<item>`). Absent or empty = the full menu as it is.
+      // `moreApps`: the rest of the sidebar under "More apps" — 'collapsed' (folded, one click opens it;
+      // the default) or 'hidden' (not listed; "All apps" at the foot of the sidebar still shows them).
       studioLayout: {
         type: 'object',
         title: 'Studio layout',
@@ -582,6 +584,7 @@ export const SettingSchema = () => {
         properties: {
           useCase: { type: 'string', title: 'Use case' },
           items: { type: 'array', title: 'Apps first in the sidebar', items: { type: 'string' } },
+          moreApps: { type: 'string', title: 'Other apps', enum: ['collapsed', 'hidden'], default: 'collapsed' },
         },
       },
       // Added to every message the org sends (Message Templates › Prefix & suffix). Plain text: the server
