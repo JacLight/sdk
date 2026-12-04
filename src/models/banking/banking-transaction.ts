@@ -49,6 +49,9 @@ export const BankingTransactionSchema = () => {
           'loan_fee',
           'charge_off',
           'recovery',
+          'escrow_funding',
+          'escrow_release',
+          'escrow_refund',
         ],
         description: 'cash_movement: till ↔ vault or a shipment in or out. over_short: what a balancing found.',
         group: 'ref',
@@ -64,6 +67,8 @@ export const BankingTransactionSchema = () => {
       toAccount: bankingRef(DataType.banking_account, 'accountNumber', 'The other account at this bank (transfers).'),
       counterparty: bankingRef(DataType.banking_counterparty, 'name', 'The outside account (ACH, wire, RTP).'),
       counterpartyName: { type: 'string', readOnly: true, description: 'Who the other side is, as shown to the customer.' },
+      escrow: bankingRef(DataType.banking_escrow, 'reference', 'The escrow this funds, releases or refunds.'),
+      merchantPayment: bankingRef(DataType.banking_merchant_payment, 'reference', 'The merchant payment this pays or refunds.'),
 
       amount: { ...cents('Always positive; `direction` says which way.'), minimum: 1 },
       currency: { type: 'string' },

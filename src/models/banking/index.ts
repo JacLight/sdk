@@ -28,3 +28,8 @@ export * from './banking-loan';
 export * from './banking-collection-activity';
 export * from './banking-screening';
 export * from './banking-314a-request';
+export * from './banking-merchant';
+export * from './banking-api-key';
+export * from './banking-merchant-payment';
+export * from './banking-merchant-event';
+export * from './banking-escrow';

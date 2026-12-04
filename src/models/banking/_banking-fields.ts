@@ -153,6 +153,7 @@ export const BANKING_APPROVAL_ACTIONS = [
   'charge_off',
   'dormancy_reset',
   'hold_waiver',
+  'escrow_decision',
 ] as const;
 export type BankingApprovalAction = (typeof BANKING_APPROVAL_ACTIONS)[number];
 
@@ -187,6 +188,7 @@ export const BANKING_APPROVAL_DEFAULTS: Record<BankingApprovalAction, BankingApp
   charge_off: { required: true, roles: ['Controller', 'BranchManager', 'Owner'] },
   dormancy_reset: { required: true, roles: ['DepositOps', 'BranchManager', 'Owner'] },
   hold_waiver: { required: true, roles: ['HeadTeller', 'BranchManager', 'DepositOps', 'Owner'], over: 2500 },
+  escrow_decision: { required: true, roles: ['EscrowOfficer', 'BranchManager', 'Owner'] },
 };
 
 /** Cash, Reg CC, lending and collections figures out of the box. All are dated or bank policy, never code. */

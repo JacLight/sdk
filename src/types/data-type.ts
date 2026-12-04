@@ -353,4 +353,9 @@ export enum DataType {
   banking_collection_activity = 'banking_collection_activity',
   banking_screening = 'banking_screening',
   banking_314a_request = 'banking_314a_request',
+  banking_merchant = 'banking_merchant',
+  banking_api_key = 'banking_api_key',
+  banking_merchant_payment = 'banking_merchant_payment',
+  banking_merchant_event = 'banking_merchant_event',
+  banking_escrow = 'banking_escrow',
 }

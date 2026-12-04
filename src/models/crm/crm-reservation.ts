@@ -3,6 +3,7 @@ import { registerCollection } from '../../default-schema';
 
 import { ControlType, DataType } from '../../types';
 import { BusinessLocationField } from '../_location-fields';
+import { FileInfoSchema } from '../file-info';
 
 export const ReservationSchema = () => {
   return {
@@ -221,6 +222,28 @@ export const ReservationSchema = () => {
       },
       address: {
         type: 'object',
+      },
+      // A visit at the customer's address (definition.visitAt = 'customer'), written only by
+      // crm/reservations visit steps: On my way (the customer is told the arrival time),
+      // Arrived (checks the booking in), Done (what was done, photos, the customer's signature).
+      visit: {
+        type: 'object',
+        readOnly: true,
+        hidden: true,
+        properties: {
+          onTheWayAt: { type: 'string', format: 'date-time' },
+          onTheWayBy: { type: 'string' },
+          etaMinutes: { type: 'number' },
+          etaAt: { type: 'string', format: 'date-time' },
+          arrivedAt: { type: 'string', format: 'date-time' },
+          arrivedBy: { type: 'string' },
+          doneAt: { type: 'string', format: 'date-time' },
+          doneBy: { type: 'string' },
+          summary: { type: 'string', 'x-control-variant': 'textarea' },
+          photos: { type: 'array', items: FileInfoSchema() },
+          signature: FileInfoSchema(),
+          signedBy: { type: 'string' },
+        },
       },
       meetingLink: {
         type: 'string',

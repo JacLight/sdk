@@ -15,3 +15,4 @@ export * from './menu-list';
 export * from './workflow-stage-types';
 export * from './mobile-app-menu';
 export * from './role-menu-default';
+export * from './studio-use-cases';

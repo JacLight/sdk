@@ -85,6 +85,8 @@ export const MOBILE_APP_MENU: MobileMenuSection[] = [
     ['reservations', 'Reservations', 'maker', RESERVATIONS_API],
     ['checkin', 'Check-in', 'maker', CHECKIN_API],
     ['take_payment', 'Take payment', 'maker', [...PAYMENT_API, '/storefront/order']],
+    // A technician's own visits at customers' addresses: on the way, arrived, done, get paid.
+    ['jobs', 'My jobs', 'everyone', ['/crm/reservations/team']],
   ]),
   section('crm', 'CRM', [
     ['pipelines', 'Pipelines', 'maker', ['/workflow']],

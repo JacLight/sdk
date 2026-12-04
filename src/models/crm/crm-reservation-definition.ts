@@ -251,6 +251,14 @@ export const ReservationDefinitionSchema = () => {
         },
         group: 'venue',
       },
+      // Where the visit happens. 'customer': the team goes to the customer — the booking asks
+      // for their address, and the visit runs On my way → Arrived → Done (reservation.visit).
+      visitAt: {
+        type: 'string',
+        enum: ['business', 'customer'],
+        default: 'business',
+        group: 'venue',
+      },
       meetingInfo: {
         type: 'string',
         'x-control-variant': 'textarea',

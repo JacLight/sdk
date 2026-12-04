@@ -572,6 +572,18 @@ export const SettingSchema = () => {
           },
         },
       },
+      // Studio use-case layout (Configuration › Studio layout): the apps put first in the Studio sidebar.
+      // `useCase` names an entry of STUDIO_USE_CASES (types/studio-use-cases.ts); `items` are the apps
+      // kept for this business (`<sidebar group>/<item>`). Absent or empty = the full menu as it is.
+      studioLayout: {
+        type: 'object',
+        title: 'Studio layout',
+        hidden: true,
+        properties: {
+          useCase: { type: 'string', title: 'Use case' },
+          items: { type: 'array', title: 'Apps first in the sidebar', items: { type: 'string' } },
+        },
+      },
       // Added to every message the org sends (Message Templates › Prefix & suffix). Plain text: the server
       // escapes it, keeps its line breaks and links its web addresses; it checks the lengths when it is saved.
       messageAdditions: {
@@ -879,6 +891,13 @@ export const SettingSchema = () => {
             default: 'America/New_York',
             description:
               'The bank’s business day — cutoffs, statement dates and interest days run on it.',
+          },
+          payPageUrl: {
+            type: 'string',
+            format: 'uri',
+            title: 'Pay page',
+            description:
+              'The page on the bank’s customer site where a customer pays a business or funds an escrow. Merchant payments link here with ?payment=<id>&token=<token>.',
           },
           ach: {
             type: 'object',

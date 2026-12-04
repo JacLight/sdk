@@ -151,6 +151,7 @@ export const BankingAccountSchema = () => {
           'fee_income_loans',
           'charge_offs',
           'loan_suspense',
+          'escrow',
         ],
         description: 'Which of the bank’s own books this is (holderType bank only). One per code.',
         group: 'kind',
