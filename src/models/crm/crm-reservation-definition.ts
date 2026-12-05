@@ -223,6 +223,21 @@ export const ReservationDefinitionSchema = () => {
           },
         },
       },
+      // Minimum booking notice: how far ahead a customer must book (2 hours, 1 day). Times inside it are
+      // not offered and a customer's booking or move into it is refused; staff can still book sooner.
+      minNotice: {
+        type: 'number',
+        title: 'Minimum booking notice',
+        minimum: 0,
+        group: 'notice',
+      },
+      minNoticeUnit: {
+        type: 'string',
+        title: 'Notice in',
+        enum: ['minutes', 'hours', 'days'],
+        default: 'hours',
+        group: 'notice',
+      },
       checkInBy: {
         type: 'number',
         title: 'Check-in by (minutes)',

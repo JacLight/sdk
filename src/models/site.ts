@@ -483,6 +483,30 @@ export const SiteSchema = () => {
             description: 'Off: shoppers sign in, or create an account, before they check out.',
             group: 'template',
           },
+          // On: a signed-in shopper sees "Request a quote" on the cart; the server makes a quote
+          // (invoice status `quote`) from the cart at their prices. `groups`: only customers in one
+          // of these customer groups may ask (empty: any signed-in customer). Unset = off.
+          quoteRequests: {
+            type: 'object',
+            title: 'Quote requests',
+            group: 'template',
+            properties: {
+              enabled: {
+                type: 'boolean',
+                title: 'Let customers request a quote',
+                default: false,
+                description: 'Signed-in shoppers see "Request a quote" on the cart.',
+              },
+              groups: {
+                type: 'array',
+                title: 'Only these customer groups',
+                description: 'Empty: any signed-in customer may ask.',
+                items: { type: 'string' },
+                'x-control': ControlType.selectMany,
+                dataSource: { source: 'collection', collection: DataType.customer_group, value: 'name', label: 'name' },
+              },
+            },
+          },
           // The regions (business locations) this store serves. Tier pricing,
           // pricing tables and product availability set for a location apply to
           // shoppers here. One location: always that one. Several: the one whose

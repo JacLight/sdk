@@ -167,8 +167,8 @@ export const SFCartSchema = () => {
       // Written by the server only (cart-journey.ts in appengine); a cart write from a browser never sets these.
       status: {
         type: 'string',
-        enum: ['active', 'ordered'],
-        description: 'active until the cart became an order; an ordered cart is kept for its history and never handed back as a live cart',
+        enum: ['active', 'ordered', 'quoted'],
+        description: 'active until the cart became an order (ordered) or a quote the shopper asked for (quoted); either is kept for its history and never handed back as a live cart',
       },
       source: {
         type: 'string',
@@ -212,7 +212,7 @@ export const SFCartSchema = () => {
           type: 'object',
           properties: {
             at: { type: 'string', format: 'date-time' },
-            type: { type: 'string', enum: ['started', 'added', 'removed', 'quantity', 'coupon', 'coupon_removed', 'address', 'email', 'signed_in', 'ordered'] },
+            type: { type: 'string', enum: ['started', 'added', 'removed', 'quantity', 'coupon', 'coupon_removed', 'address', 'email', 'signed_in', 'ordered', 'quoted'] },
             sku: { type: 'string' },
             name: { type: 'string' },
             quantity: { type: 'number' },
@@ -223,6 +223,8 @@ export const SFCartSchema = () => {
             place: { type: 'string' },
             orderId: { type: 'string' },
             orderNumber: { type: 'string' },
+            quoteId: { type: 'string' },
+            quoteNumber: { type: 'string' },
           },
         },
       },
@@ -231,6 +233,8 @@ export const SFCartSchema = () => {
       orderId: { type: 'string', description: 'The order this cart became' },
       orderNumber: { type: 'string' },
       orderedAt: { type: 'string', format: 'date-time' },
+      quoteId: { type: 'string', description: 'The quote this cart became (the shopper asked for one at checkout)' },
+      quoteNumber: { type: 'string' },
       abandonedAt: { type: 'string', format: 'date-time', description: 'When the cart counted as abandoned (lines in it, not ordered, no activity for the abandoned-cart automations\' wait); cleared by the shopper\'s next step' },
       recoveryUrl: { type: 'string', description: 'The site link that brings this cart back (set when it is abandoned), for reminders' },
       match: {
@@ -375,6 +379,14 @@ export const SFCartSchema = () => {
       },
       shippingMethod: {
         type: 'string',
+      },
+      shippingChoice: {
+        type: 'string',
+        description: 'The delivery option the cart is charged for (shippingOptions[].id)',
+      },
+      shippingChosen: {
+        type: 'boolean',
+        description: 'The shopper picked that option themselves (the shipping configuration lets them choose)',
       },
       depositWaived: {
         type: 'boolean',

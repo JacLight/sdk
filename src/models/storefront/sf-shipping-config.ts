@@ -41,6 +41,14 @@ export const SFShippingConfigSchema = () => {
         exclusive: true,
         group: 'status',
       },
+      checkoutRate: {
+        type: 'string',
+        title: 'At checkout',
+        enum: ['cheapest', 'fastest', 'customer_choice'],
+        default: 'cheapest',
+        description: 'Which option an order is charged for when several fit: the cheapest, the fastest, or the one the customer picks from the list',
+        group: 'status',
+      },
       options: {
         type: 'array',
         title: 'Shipping Options',

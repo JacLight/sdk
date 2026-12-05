@@ -392,13 +392,23 @@ export const SFInvoiceSchema = () => {
       },
 
       // --- Status & Notes ---
+      // What the document is: an offer (`quote`), an agreed bill (`invoice`), or an offer the
+      // customer turned down (`rejected`). A quote the customer accepts becomes an invoice.
+      // Older records have no stage: read it with invoiceStage().
+      stage: {
+        type: 'string',
+        enum: ['quote', 'invoice', 'rejected'],
+        title: 'Stage',
+        group: 'status',
+      },
+      // Money only: `draft` not issued (every quote), `due` issued and unpaid, then paid-partial,
+      // paid, overpaid, overdue, refunded, cancelled. Sending is not a status: it is sentDate,
+      // sentTo and sentChannels, so sending again changes nothing here. `new`, `sent`, `quote`
+      // and `declined` are only on older records: read them with invoiceMoneyStatus().
       status: {
         type: 'string',
-        // A quote is this same document before the customer has agreed to it:
-        // `quote` while it is an offer, `sent` once they accept (it is then an
-        // ordinary invoice awaiting payment), `declined` if they say no.
-        enum: ['new', 'draft', 'quote', 'declined', 'sent', 'paid', 'paid-partial', 'overpaid', 'overdue', 'refunded', 'cancelled'],
-        default: 'new',
+        enum: ['draft', 'due', 'paid', 'paid-partial', 'overpaid', 'overdue', 'refunded', 'cancelled', 'new', 'sent', 'quote', 'declined'],
+        default: 'draft',
         group: 'status',
       },
       validUntil: {
@@ -441,6 +451,43 @@ export const SFInvoiceSchema = () => {
         readOnly: true,
         group: 'status',
       },
+      // A quote the customer asked for from the shop's cart (site setting storefront.quoteRequests).
+      origin: {
+        type: 'string',
+        enum: ['staff', 'quote_request'],
+        title: 'Made by',
+        description: '`quote_request`: the customer asked for it from the cart on the site',
+        readOnly: true,
+        group: 'status',
+      },
+      requestNote: {
+        type: 'string',
+        title: 'Customer request note',
+        description: 'What the customer wrote when asking for the quote',
+        readOnly: true,
+        group: 'status',
+      },
+      requestCartId: {
+        type: 'string',
+        title: 'Cart the quote was asked from',
+        readOnly: true,
+        group: 'status',
+      },
+      // Extending a quote moves validUntil by the business's extension days (setting `quotes`),
+      // up to its number of extensions.
+      extensions: {
+        type: 'number',
+        title: 'Times extended',
+        readOnly: true,
+        group: 'status',
+      },
+      extendedAt: {
+        type: 'string',
+        format: 'date-time',
+        title: 'Last extended at',
+        readOnly: true,
+        group: 'status',
+      },
       orderNumber: {
         type: 'string',
         title: 'Order Number',
@@ -470,3 +517,62 @@ export const SFInvoiceSchema = () => {
 const is = SFInvoiceSchema();
 export type SFInvoiceModel = FromSchema<typeof is>;
 registerCollection('Store Invoice', DataType.sf_invoice, SFInvoiceSchema());
+
+// --- Stage and money status, read the same way by the server and every screen ---
+
+export const INVOICE_STAGES = ['quote', 'invoice', 'rejected'] as const;
+export type InvoiceStage = (typeof INVOICE_STAGES)[number];
+
+/** Issued and not settled: what the customer owes (`sent` is the older word for `due`). */
+export const INVOICE_OWED_STATUSES = ['due', 'paid-partial', 'overdue', 'sent'];
+
+/** Older records kept the stage and the sending in the status. */
+const STAGE_FROM_OLD_STATUS: Record<string, InvoiceStage> = { quote: 'quote', declined: 'rejected' };
+const MONEY_FROM_OLD_STATUS: Record<string, string> = { '': 'draft', new: 'draft', quote: 'draft', declined: 'draft', sent: 'due' };
+
+const invoiceDataOf = (invoice: any): any => (invoice && typeof invoice === 'object' && invoice.data && typeof invoice.data === 'object' ? invoice.data : invoice) || {};
+
+/** What the document is: quote, invoice or rejected. Takes the record or its data. */
+export function invoiceStage(invoice: any): InvoiceStage {
+  const d = invoiceDataOf(invoice);
+  const stage = String(d.stage || '').toLowerCase();
+  if ((INVOICE_STAGES as readonly string[]).includes(stage)) return stage as InvoiceStage;
+  return STAGE_FROM_OLD_STATUS[String(d.status || '').toLowerCase()] || 'invoice';
+}
+
+/** The money status (draft, due, paid-partial, paid, overpaid, overdue, refunded, cancelled). Takes the record or its data. */
+export function invoiceMoneyStatus(invoice: any): string {
+  const status = String(invoiceDataOf(invoice).status || '').toLowerCase();
+  return MONEY_FROM_OLD_STATUS[status] ?? (status === 'canceled' ? 'cancelled' : status);
+}
+
+/** A quote still waiting for the customer's answer. */
+export function invoiceIsOpenQuote(invoice: any): boolean {
+  return invoiceStage(invoice) === 'quote';
+}
+
+/**
+ * A database filter for records at these stages, older records (no stage) included.
+ * `prefix`: where the invoice's fields sit in the stored record (`data.`).
+ */
+export function invoiceStageQuery(stages: InvoiceStage | InvoiceStage[], prefix = 'data.'): any {
+  const want = (Array.isArray(stages) ? stages : [stages]).filter((s) => (INVOICE_STAGES as readonly string[]).includes(s));
+  const oldFor = (s: InvoiceStage) => Object.keys(STAGE_FROM_OLD_STATUS).filter((k) => STAGE_FROM_OLD_STATUS[k] === s);
+  const oldStatus = want.includes('invoice')
+    ? { $nin: INVOICE_STAGES.filter((s) => !want.includes(s)).flatMap(oldFor) }
+    : { $in: want.flatMap(oldFor) };
+  return {
+    $or: [
+      { [`${prefix}stage`]: { $in: want } },
+      { [`${prefix}stage`]: { $in: [null, ''] }, [`${prefix}status`]: oldStatus },
+    ],
+  };
+}
+
+/** A database filter for these money statuses, older words included (`due` also finds `sent`). */
+export function invoiceMoneyStatusQuery(statuses: string[], prefix = 'data.'): any {
+  const old = Object.keys(MONEY_FROM_OLD_STATUS).filter((k) => k && statuses.includes(MONEY_FROM_OLD_STATUS[k]));
+  const all: any[] = Array.from(new Set(statuses.concat(old, statuses.includes('cancelled') ? ['canceled'] : [])));
+  if (statuses.includes('draft')) all.push(null); // no status at all: never issued
+  return { [`${prefix}status`]: { $in: all } };
+}

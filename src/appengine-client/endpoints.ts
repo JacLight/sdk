@@ -266,6 +266,24 @@ export const appEndpoints = {
     method: 'get',
     path: 'storefront/subscriptions/get',
   },
+  // Request a quote at checkout (site setting storefront.quoteRequests): may this shopper ask, the
+  // checkout as an instant quote (emailed with its PDF; the cart closes), and the shopper's quote PDF.
+  quote_request_available: {
+    name: 'quote_request_available',
+    method: 'get',
+    path: 'client/quotes/request',
+  },
+  quote_request: {
+    name: 'quote_request',
+    method: 'post',
+    path: 'client/quotes/request',
+  },
+  // Called as `${path}/<quote id>/pdf` (the signed-in shopper's own quote only).
+  quote_pdf: {
+    name: 'quote_pdf',
+    method: 'get',
+    path: 'client/quotes',
+  },
   upstream_call: {
     name: 'upstream_call',
     method: 'post',

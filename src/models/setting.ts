@@ -589,6 +589,39 @@ export const SettingSchema = () => {
       },
       // Added to every message the org sends (Message Templates › Prefix & suffix). Plain text: the server
       // escapes it, keeps its line breaks and links its web addresses; it checks the lengths when it is saved.
+      // Quotes (invoices with status `quote`): how long a new one is valid, and how it may be extended.
+      quotes: {
+        type: 'object',
+        title: 'Quotes',
+        collapsible: 'close',
+        description: 'How long quotes are valid, and how they can be extended.',
+        properties: {
+          validDays: {
+            type: 'number',
+            title: 'Valid for (days)',
+            description: 'A new quote is valid this many days from its date.',
+            minimum: 1,
+            maximum: 365,
+            default: 30,
+          },
+          extensionDays: {
+            type: 'number',
+            title: 'Extension (days)',
+            description: 'Extending a quote adds this many days to its valid-until date.',
+            minimum: 1,
+            maximum: 365,
+            default: 30,
+          },
+          maxExtensions: {
+            type: 'number',
+            title: 'Extensions allowed',
+            description: 'How many times one quote can be extended (0: never).',
+            minimum: 0,
+            maximum: 10,
+            default: 1,
+          },
+        },
+      },
       messageAdditions: {
         type: 'object',
         title: 'Prefix & suffix',
