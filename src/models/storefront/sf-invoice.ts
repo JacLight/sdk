@@ -264,11 +264,38 @@ export const SFInvoiceSchema = () => {
         group: 'discount',
         format: 'currency',
       },
+      // Delivery: its charge is added to the total on its own (codes and promotions never take it
+      // down), as an order's shipping is. From the option the customer picked at checkout (a quote
+      // they asked for), or one staff picked from the shop's delivery options, or typed by hand.
+      shipping: {
+        type: 'number',
+        title: 'Delivery',
+        group: 'shipping',
+        format: 'currency',
+      },
+      // How it ships, in the words the customer saw (e.g. "UPS 2nd Day Air", "Collect in person").
+      shippingMethod: {
+        type: 'string',
+        title: 'Delivery method',
+        group: 'shipping',
+      },
+      // The delivery option it came from (the shop's shipping options, `shippingOptions[].id`); none when typed by hand.
+      shippingChoice: {
+        type: 'string',
+        group: 'shipping',
+        hideIn: ['table'],
+      },
+      // How long it takes, as the option says it (e.g. "2-3 business days").
+      shippingEta: {
+        type: 'string',
+        title: 'Delivery time',
+        group: 'shipping',
+      },
       total: {
         type: 'string',
         group: 'payment',
         readOnly: true,
-        fn: 'parseFloat(data.products.reduce((acc, item) => acc + (item.amount || 0), 0) || 0) + parseFloat(data.tax || 0) - parseFloat(data.discount || 0)',
+        fn: 'parseFloat(data.products.reduce((acc, item) => acc + (item.amount || 0), 0) || 0) + parseFloat(data.tax || 0) - parseFloat(data.discount || 0) + parseFloat(data.shipping || 0)',
         format: 'currency',
       },
 
