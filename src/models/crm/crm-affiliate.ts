@@ -33,6 +33,25 @@ export const AffiliateSchema = () => {
         description: 'Mobile number for affiliate texts',
         group: 'general',
       },
+      /**
+       * What the person told us when they applied, beyond name, email and phone.
+       * Written by the server at sign-up from the application form; staff read it
+       * beside the record when they approve or reject.
+       */
+      application: {
+        type: 'object',
+        collapsible: true,
+        group: 'general',
+        description: 'Answers given on the application form',
+        properties: {
+          company: { type: 'string' },
+          country: { type: 'string' },
+          website: { type: 'string', description: 'Website or profile' },
+          audience: { type: 'string', description: 'Who they reach' },
+          audienceSize: { type: 'string', description: 'How many they reach' },
+          message: { type: 'string' },
+        },
+      },
       program: {
         type: 'string',
         dataSource: {

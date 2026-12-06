@@ -42,8 +42,8 @@ export const AIEmployeeSchema = () => {
       budgetToday: { type: 'object', readOnly: true, description: 'Today only (its timezone): credit added on top of the daily budget, and when spend was last reset.', properties: { date: { type: 'string' }, creditUsd: { type: 'number' }, resetAt: { type: 'string', format: 'date-time' }, alerted: { type: 'object', properties: { low: { type: 'string' }, out: { type: 'string' } } } } },
       listensTo: {
         type: 'array',
-        items: { type: 'string', enum: ['chat_queue', 'email', 'sms', 'whatsapp', 'social', 'ticket', 'order', 'form'], enumNames: ['Customer chat queue', 'Email', 'SMS', 'WhatsApp', 'Social media', 'Support tickets', 'Orders', 'Forms'] },
-        description: 'Where it is alerted from, like a person keeping an eye on the desk, the inbox or the orders. Always on: direct messages, mentions, and work assigned to it. Chat queue: a customer is waiting for a person (whoever picks first gets them). Email / SMS / WhatsApp: a customer message comes in. Social: a DM, comment or mention on the connected pages. Ticket: a new support ticket. Order: a new order. Form: a form is submitted.',
+        items: { type: 'string', enum: ['chat_queue', 'email', 'sms', 'whatsapp', 'social', 'ticket', 'lead', 'customer', 'order', 'form'], enumNames: ['Customer chat queue', 'Email', 'SMS', 'WhatsApp', 'Social media', 'Support tickets', 'New leads', 'New customers', 'Orders', 'Forms'] },
+        description: 'Where it is alerted from, like a person keeping an eye on the desk, the inbox or the orders. Always on: direct messages, mentions, and work assigned to it. Chat queue: a customer is waiting for a person (whoever picks first gets them). Email / SMS / WhatsApp: a customer message comes in. Social: a DM, comment or mention on the connected pages. Ticket: a new support ticket. Lead: a new lead (from a form, an ad, an import or a person). Customer: a new customer account. Order: a new order. Form: a form is submitted.',
       },
       jobTitle: { type: 'string', description: 'Its role, e.g. "Accounts receivable".' },
       avatar: { type: 'string' },
@@ -170,6 +170,11 @@ export const AIEmployeeWorkSchema = () => {
         type: 'string',
         enum: ['assigned', 'ping', 'direct', 'message', 'call', 'config'],
         description: 'assigned: a record was assigned to it. ping: the platform checked in with it, so it carries on with its role on its own. direct: someone asked. message: someone wrote to it in Workspace. call: a phone call it took or made has ended — the transcript is attached, to log and follow up. config: its own setup changed (a number given or taken, its voice, instructions, access) — the facts, so it knows.',
+      },
+      channel: {
+        type: 'string',
+        readOnly: true,
+        description: 'When it came from a channel it listens to: that channel (one of the employee\'s listensTo values, e.g. lead, order, email). Set by the server.',
       },
       approvalItem: { type: 'string', readOnly: true, description: 'The approval card posted in the AI team workspace for its current request.' },
       didWork: { type: 'boolean', readOnly: true, description: 'A ping on which it did something (an action step) rather than only checking in.' },
