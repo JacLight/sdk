@@ -123,6 +123,20 @@ export const AIEmployeeSchema = () => {
           voiceName: { type: 'string', description: 'What people call the voice (an ElevenLabs voice_id means nothing to a person). Set with the voice.' },
           language: { type: 'string', default: 'en', description: 'The language it speaks on calls.' },
           greeting: { type: 'string', description: 'What it says when it answers, e.g. "Hi, this is Ava from Appmint — how can I help?". Blank: it greets in its own words.' },
+          outboundOpening: {
+            type: 'string',
+            enum: ['speak', 'wait'],
+            enumNames: ['Speaks as soon as the call connects', 'Waits for the person to say hello'],
+            default: 'speak',
+            description: 'On calls it places: who speaks first. Waiting lets the person answer ("Hello?") before it opens; if nobody speaks within a couple of seconds it opens anyway.',
+          },
+          voicemail: {
+            type: 'string',
+            enum: ['talk', 'hangup'],
+            enumNames: ['Carries on (talks to the voicemail)', 'Hangs up'],
+            default: 'talk',
+            description: 'On calls it places: what it does when a voicemail or answering machine picks up. Detection runs while the call is connected, so a person hears no extra pause.',
+          },
           eagerness: { type: 'string', enum: ['low', 'medium', 'high'], enumNames: ['Patient — waits for long pauses', 'Balanced', 'Quick — answers at short pauses'], default: 'medium', description: 'How quickly it answers once the caller stops talking.' },
           ...SpeakingSpeedField(),
           tools: {

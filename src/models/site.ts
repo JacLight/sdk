@@ -11,6 +11,7 @@ const getAccountFeatures = () => [
   { label: 'Projects', value: 'projects' },
   { label: 'Files', value: 'files' },
   { label: 'Orders', value: 'orders' },
+  { label: 'Downloads', value: 'downloads' },
   { label: 'Courses', value: 'courses' },
   { label: 'Returns', value: 'returns' },
   { label: 'Subscriptions', value: 'subscriptions' },
@@ -23,6 +24,7 @@ const getAccountFeatures = () => [
   { label: 'Payments', value: 'payments' },
   { label: 'Benefits', value: 'benefits' },
   { label: 'Affiliates', value: 'affiliates' },
+  { label: 'Marketplace', value: 'seller' },
   { label: 'Messages', value: 'messages' },
   { label: 'Tickets', value: 'tickets' },
   { label: 'Forms', value: 'forms' },
@@ -398,7 +400,7 @@ export const SiteSchema = () => {
             // enable: on, with the feature's built-in component on its pages.
             // disable: off — the row is kept, the feature stops running.
             // custom: on, but the built-in component is turned off at its pages
-            // (page, detailPage): only the page's own content loads there (a
+            // (every page in `pages`): only the page's own content loads there (a
             // custom store built from page blocks); addresses, links and data
             // still work. Rows saved before this hold true (enable) / false (disable).
             enabled: {
@@ -414,35 +416,15 @@ export const SiteSchema = () => {
               description: "Enable: on with the built-in component. Disable: off, the row is kept. Custom: on, only the page's own content loads.",
               group: 'feature',
             },
-            page: {
-              type: 'string',
+            // The feature's pages by key (the Site Features catalogue's `pages`): `main` its own page,
+            // any other named for what it shows (the store's `product` and `category`, the
+            // marketplace's `seller` and `sellers`). Each is the page's address. A key not set: the
+            // catalogue's default (see featurePageAddress).
+            pages: {
+              type: 'object',
               description:
-                'For features that take over a page. Leave empty for the rest.',
-              'x-control': ControlType.selectMany,
-              dataSource: {
-                source: 'collection',
-                collection: DataType.page,
-                value: 'name',
-                label: 'name',
-                filter: { 'data.site': '{{name}}' },
-              },
-              group: 'feature',
-            },
-            // A feature with a list and one-item pages (the store: products) can show
-            // one item on its own page: the store's list on `page`, a product at
-            // /{detailPage}/{slug}. Links, redirects, feeds and the sitemap follow it.
-            detailPage: {
-              type: 'string',
-              description:
-                'For features with a list and item pages (the store): the page that shows one item. Empty: the page above.',
-              'x-control': ControlType.selectMany,
-              dataSource: {
-                source: 'collection',
-                collection: DataType.page,
-                value: 'name',
-                label: 'name',
-                filter: { 'data.site': '{{name}}' },
-              },
+                "The feature's pages by key: main (its own page), and the others it has (the store's product and category pages). Each is the page's address. Not set: the feature's default.",
+              additionalProperties: { type: 'string' },
               group: 'feature',
             },
           },

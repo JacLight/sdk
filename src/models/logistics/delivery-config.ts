@@ -573,6 +573,23 @@ export const DeliveryConfigSchema = () => {
           driverShare: { type: 'number', title: 'Driver share of the fee (%)', default: 100, minimum: 0, maximum: 100, group: 'fee' },
         },
       },
+      // Food order fees for each currency the business sells food in (empty: the built-in fees at that currency's rate)
+      foodFees: {
+        type: 'object',
+        title: 'Food order fees by currency',
+        description: 'Keyed by currency code (for example NGN). A store may still set its own fees.',
+        collapsible: true,
+        additionalProperties: {
+          type: 'object',
+          properties: {
+            serviceFeeRate: { type: 'number', title: 'Service fee (share of the food, 0.1 = 10%)', minimum: 0 },
+            serviceFeeMin: { type: 'number', title: 'Service fee minimum', minimum: 0 },
+            serviceFeeMax: { type: 'number', title: 'Service fee maximum', minimum: 0 },
+            smallOrderMinimum: { type: 'number', title: 'Small order below', minimum: 0 },
+            smallOrderFee: { type: 'number', title: 'Small order fee', minimum: 0 },
+          },
+        },
+      },
       verification: {
         type: 'object',
         title: 'Trip PINs',
@@ -580,7 +597,15 @@ export const DeliveryConfigSchema = () => {
         properties: {
           ridePin: { type: 'boolean', title: 'Rides: rider gives the driver a PIN at pickup', default: false, group: 'pin' },
           deliveryPin: { type: 'boolean', title: 'Packages: recipient gives the driver a PIN at drop-off', default: true, group: 'pin' },
+          dropoffPhoto: { type: 'boolean', title: 'Deliveries: driver must take a photo at drop-off (not asked when a food order is handed over against its PIN)', default: false },
         },
+      },
+      distanceUnit: {
+        type: 'string',
+        title: 'Distance unit',
+        description: 'What the "per mile" rates and tier limits are measured in, and how distances are shown. Stored distances stay in miles.',
+        enum: ['mi', 'km'],
+        default: 'mi',
       },
       scheduling: {
         type: 'object',

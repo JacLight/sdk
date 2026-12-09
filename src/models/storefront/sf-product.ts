@@ -249,6 +249,21 @@ export const SFProductSchema = () => {
         type: 'string',
         group: 'discount',
       },
+      // What the buyer gets to download once the order is paid. Stored private: each download is a
+      // short-lived link made for a buyer whose paid, unrefunded order holds this product.
+      downloads: {
+        type: 'array',
+        title: 'Download files',
+        description: 'Files the buyer can download once the order is paid. Kept private: only buyers get a link.',
+        group: 'downloads',
+        items: {
+          type: 'object',
+          properties: {
+            title: { type: 'string', description: 'What it is, as the buyer sees it (e.g. "Template – Figma file")' },
+            file: FileInfoSchema(),
+          },
+        },
+      },
       description: {
         type: 'string',
         hideLabel: true,

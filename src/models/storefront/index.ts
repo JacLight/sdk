@@ -16,6 +16,7 @@ export * from './sf-subscription';
 export * from './sf-subscription-plan';
 export * from './sf-wishlist';
 export * from './sf-brand';
+export * from './sf-store';
 export * from './sf-collection';
 export * from './sf-shipping-config'
 export * from './sf-rental-item';

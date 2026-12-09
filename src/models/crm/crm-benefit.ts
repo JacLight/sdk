@@ -254,6 +254,35 @@ export const BenefitSchema = () => {
           },
         },
       },
+      // Marketplace: holders sell on the site once anything is picked in `sells` (each listing carries
+      // them as the record's `owner`), less the site's cut, with earnings held for `holdDays`.
+      marketplace: {
+        type: 'object',
+        collapsible: true,
+        title: 'Marketplace',
+        description: 'Pick what holders may sell and they sell on the site: the site’s cut of each sale, and how long their earnings are held.',
+        properties: {
+          sells: {
+            type: 'array',
+            title: 'What they may sell',
+            'x-control-variant': 'chip',
+            items: {
+              type: 'string',
+              enum: ['products', 'downloads', 'subscriptions', 'rentals', 'bookings', 'service_points'],
+              enumNames: ['Products', 'Downloads', 'Subscriptions', 'Rentals', 'Appointments', 'Service points (seats, rooms, tables)'],
+            },
+          },
+          fee: { type: 'number', minimum: 0, maximum: 100, default: 10, title: 'Site’s cut (%)', description: 'The share of each sale or booking the site keeps.' },
+          feeFixed: { type: 'number', minimum: 0, title: 'Plus per sale', description: 'A fixed amount the site keeps from each sale or booking, on top of the percentage.' },
+          holdDays: {
+            type: 'number',
+            minimum: 0,
+            default: 7,
+            title: 'Days earnings are held',
+            description: 'After a sale is paid (or a booking is done), the seller’s share waits this many days before they can withdraw it. A refund in that time takes it back.',
+          },
+        },
+      },
     },
     required: ['name'],
   } as const;

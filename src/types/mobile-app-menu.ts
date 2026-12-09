@@ -82,13 +82,14 @@ export const MOBILE_APP_MENU: MobileMenuSection[] = [
     ['pos', 'POS', 'maker', POS_API],
     ['tabs', 'Tabs', 'maker', TABS_API],
     ['floor', 'Floor', 'maker', FLOOR_API],
-    ['reservations', 'Reservations', 'maker', RESERVATIONS_API],
     ['checkin', 'Check-in', 'maker', CHECKIN_API],
     ['take_payment', 'Take payment', 'maker', [...PAYMENT_API, '/storefront/order']],
     // A technician's own visits at customers' addresses: on the way, arrived, done, get paid.
     ['jobs', 'My jobs', 'everyone', ['/crm/reservations/team']],
   ]),
   section('crm', 'CRM', [
+    // Moved from businessmade 2026-12; LEGACY_MOBILE_PATHS maps the old path.
+    ['reservations', 'Reservations', 'maker', RESERVATIONS_API],
     ['pipelines', 'Pipelines', 'maker', ['/workflow']],
     ['tasks', 'Tasks', 'everyone'],
     ['contacts', 'Contacts', 'maker', JOURNEY_API],
@@ -147,12 +148,18 @@ export const mobilePathsForTier = (tier: MobileMenuTier): string[] => {
  * under it (a section ticked as a whole); an item path grants itself. Paths the
  * catalog does not know (an item from a newer app) pass through unchanged.
  */
+/** Items that moved section: a role saved before the move still names the old path. */
+export const LEGACY_MOBILE_PATHS: Record<string, string> = {
+  '/mobile/businessmade/reservations': '/mobile/crm/reservations',
+};
+
 export const expandMobileMenuInclude = (list: unknown): string[] => {
   const raw: unknown[] = Array.isArray(list) ? list : typeof list === 'string' ? list.split(',') : [];
   const all = getAllMobilePaths();
   const out = new Set<string>();
   for (const entry of raw) {
-    const v = String(entry || '').trim().replace(/\/+$/, '');
+    const trimmed = String(entry || '').trim().replace(/\/+$/, '');
+    const v = LEGACY_MOBILE_PATHS[trimmed.toLowerCase()] || trimmed;
     if (!v) continue;
     if (v.toLowerCase().replace(/[^a-z0-9]/g, '') === 'all') { all.forEach(p => out.add(p)); continue; }
     if (!isMobileMenuPath(v)) continue;

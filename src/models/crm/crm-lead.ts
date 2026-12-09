@@ -123,6 +123,27 @@ export const LeadSchema = () => {
         maxLength: 200,
         group: 'details',
       },
+      from: {
+        type: 'object',
+        hidden: true,
+        description:
+          "Where a person made this lead, in a few words, as carts and bookings keep it: the site, page and referrer of the form, booking or visit it came from (the full request is the record's `client`). Written by the server only; none for leads entered by staff, imported or synced from an ad network.",
+        properties: {
+          site: { type: 'string', description: 'The site (host) the person was on' },
+          page: { type: 'string' },
+          referrer: { type: 'string' },
+          place: { type: 'string', description: 'City, region, country' },
+          countryCode: { type: 'string' },
+          ip: { type: 'string' },
+          device: { type: 'string', description: 'e.g. Chrome on macOS' },
+          deviceType: { type: 'string' },
+          timezone: { type: 'string' },
+          language: { type: 'string' },
+          visitorId: { type: 'string', description: "The browser's device id (the site's visitor cookie)" },
+          sessionId: { type: 'string', description: 'The visit it was made in (web_visit sessionId)' },
+          visitNumber: { type: 'number', description: "Which of the visitor's visits to the site (1 = first)" },
+        },
+      },
       status: {
         type: 'string',
         enum: [

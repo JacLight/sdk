@@ -89,6 +89,16 @@ export const SetupProgressSchema = () => {
 const _businessSetup = SetupProgressSchema();
 export type SetupProgressModel = FromSchema<typeof _businessSetup>;
 
+/** Specialised features the platform turns on per org (company.data.features). */
+export const ORG_FEATURES = ['marketplace'] as const;
+export type OrgFeature = (typeof ORG_FEATURES)[number];
+
+/** Whether an org (its company record or its data) has a specialised feature turned on. */
+export const orgHasFeature = (company: any, feature: OrgFeature): boolean => {
+  const list = company?.data?.features ?? company?.features;
+  return Array.isArray(list) && list.includes(feature);
+};
+
 export const CompanySchema = () => {
   return {
     type: 'object',
@@ -207,6 +217,19 @@ export const CompanySchema = () => {
             },
           },
         },
+      },
+      /**
+       * Specialised features the platform turns on for this org (never the org itself): what only
+       * some orgs offer. `marketplace` = the site's customers can sell on it (seller benefits,
+       * seller pages in My Account, sellers' listings, payouts to sellers).
+       */
+      features: {
+        type: 'array',
+        title: 'Org features',
+        description: 'Specialised features the platform has turned on for this org.',
+        'x-control': ControlType.selectMany,
+        'x-control-variant': 'chip',
+        items: { type: 'string', enum: [...ORG_FEATURES] },
       },
       status: {
         type: 'string',

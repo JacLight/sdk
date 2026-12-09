@@ -432,6 +432,8 @@ export const WalletSchema = () => {
                 'security',
                 'deposit',
                 'pending_review',
+                // A seller's share of a sale or booking, held until the refund window passes.
+                'sale',
                 'other',
               ],
               group: 'hold',

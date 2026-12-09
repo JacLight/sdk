@@ -109,7 +109,7 @@ export const WalletTransactionSchema = () => {
       },
       referenceType: {
         type: 'string',
-        enum: ['job', 'payout', 'order', 'adjustment', 'refund', 'return', 'gift_card', 'other'],
+        enum: ['job', 'payout', 'order', 'reservation', 'adjustment', 'refund', 'return', 'gift_card', 'other'],
         group: 'ref',
       },
 

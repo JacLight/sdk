@@ -54,6 +54,13 @@ export const CurrencySchema = () => {
         description: 'How converted prices end: none (to the cent), .99, .95, or whole units',
         group: 'rate',
       },
+      gateway: {
+        type: 'string',
+        title: 'Payment gateway',
+        enum: ['', 'stripe', 'paystack'],
+        description: 'The business\'s own gateway that takes in-app payments in this currency (food orders, rides, packages). Empty: chosen from its connections. A named gateway that is not connected refuses the payment; it never moves to another.',
+        group: 'rate',
+      },
       driftAlertPercent: {
         type: 'number',
         title: 'Drift alert %',

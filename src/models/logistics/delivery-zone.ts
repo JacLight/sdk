@@ -214,7 +214,33 @@ export const DeliveryZoneSchema = () => {
             type: 'number',
             group: 'min',
           },
+          currency: {
+            type: 'string',
+            title: 'Currency',
+            description: 'The currency this zone is priced and paid in (ISO code, e.g. NGN). Empty: the delivery setup\'s.',
+            group: 'min',
+          },
         },
+      },
+
+      // This zone's own cancellation rule, its fee in the zone's currency (empty: the delivery setup's, converted)
+      cancellationPolicy: {
+        type: 'object',
+        title: 'Cancellation in this zone',
+        collapsible: true,
+        properties: {
+          graceMinutes: { type: 'number', title: 'Free for (minutes)', minimum: 0 },
+          fee: { type: 'number', title: 'Fee after that (zone currency)', minimum: 0 },
+          driverShare: { type: 'number', title: 'Driver share of the fee (%)', minimum: 0, maximum: 100 },
+        },
+      },
+
+      // The unit this zone's rates are per, and how its distances are shown (empty: the delivery setup's)
+      distanceUnit: {
+        type: 'string',
+        title: 'Distance unit',
+        description: 'What this zone\'s "per mile" rates are measured in and how distances are shown here. Empty: the delivery setup\'s unit.',
+        enum: ['mi', 'km'],
       },
 
       // Zone-specific Driver Payout (overrides config)

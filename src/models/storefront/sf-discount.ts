@@ -76,6 +76,14 @@ export const SFDiscountSchema = () => {
         description: 'Cap discount at this amount (for %)',
         group: 'row4',
       },
+      // The currency the amounts on this discount are in (a fixed amount, the minimum spend, the cap).
+      // Empty means the base currency. A fixed amount applies only to orders in this currency.
+      currency: {
+        type: 'string',
+        title: 'Currency',
+        description: 'The currency this discount\'s amounts are in. Leave empty for your base currency.',
+        group: 'row4',
+      },
 
       // Row 5: Buy X Get Y (collapsible)
       buyXGetY: {
