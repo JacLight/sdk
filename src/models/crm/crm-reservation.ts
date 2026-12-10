@@ -37,6 +37,21 @@ export const ReservationSchema = () => {
         description:
           'Stamped when a check-in Task linked back to this reservation',
       },
+      // Set by the server when the booking is cancelled (by the customer or staff).
+      cancelledAt: { type: 'string', format: 'date-time', readOnly: true },
+      cancelledBy: { type: 'string', readOnly: true },
+      cancelReason: { type: 'string', readOnly: true },
+      // A waitlist entry (status 'waitlist'): the day wanted, and the time when the customer picked one.
+      waitlist: {
+        type: 'object',
+        readOnly: true,
+        properties: {
+          date: { type: 'string', format: 'date' },
+          startTime: { type: 'string', format: 'date-time' },
+          host: { type: 'string' },
+          service: { type: 'string' },
+        },
+      },
       // Written only by `crm/reservations/reschedule/:id` — one entry per move, oldest first.
       rescheduleHistory: {
         type: 'array',
@@ -253,6 +268,34 @@ export const ReservationSchema = () => {
       meetingInfo: {
         type: 'string',
         'x-control-variant': 'textarea',
+      },
+      // The meeting the booking type made for this booking (meetingLink is its link). provider:
+      // video (ours) | google_meet | teams | link. fallback: our video was used instead of the type's
+      // meeting, and why (the host has not connected that calendar...).
+      meeting: {
+        type: 'object',
+        readOnly: true,
+        hidden: true,
+        properties: {
+          provider: { type: 'string' },
+          id: { type: 'string' },
+          fallback: { type: 'object', properties: { wanted: { type: 'string' }, reason: { type: 'string' }, host: { type: 'string' } } },
+        },
+      },
+      // The events this booking put in staff members' connected Google / Outlook calendars.
+      externalEvents: {
+        type: 'array',
+        readOnly: true,
+        hidden: true,
+        items: {
+          type: 'object',
+          properties: {
+            provider: { type: 'string' },
+            calendarId: { type: 'string' },
+            eventId: { type: 'string' },
+            owner: { type: 'string' },
+          },
+        },
       },
       hosts: {
         group: 'hosts',

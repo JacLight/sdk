@@ -58,10 +58,69 @@ export const ReservationDefinitionSchema = () => {
           { operation: 'notEqual', valueA: '{{type}}', valueB: 'service_point', action: 'hide' },
         ],
       },
+      // active: taking bookings. closed: still shown, takes no new bookings (existing ones
+      // can still be changed or cancelled). inactive: switched off, not shown, no bookings.
       status: {
         type: 'string',
-        enum: ['active', 'inactive'],
+        enum: ['active', 'closed', 'inactive'],
         group: 'name',
+      },
+      // public: listed on the site and by customer-facing assistants. internal: staff only —
+      // not listed, customers can't book it.
+      visibility: {
+        type: 'string',
+        enum: ['public', 'internal'],
+        default: 'public',
+        group: 'name',
+      },
+      // A staff member's personal calendar: internal, its one host is its owner. Made by the
+      // server when they turn on My calendar; its entries make them busy everywhere.
+      personal: {
+        type: 'boolean',
+        hidden: true,
+        group: 'name',
+      },
+      // On a personal calendar only: the person's working hours, when any booking type may book
+      // them. Times are HH:MM in officeHours.timezone (the person's zone); `to` <= `from` runs past
+      // midnight. Unset = no limit. Once `weekly` has entries, a weekday with no entry (or off) is
+      // not worked. A `dates` entry replaces that day's weekly hours (off = the day off). On a day
+      // the person is on the published staff rota, their shifts decide instead.
+      workingHours: {
+        type: 'object',
+        hidden: true,
+        properties: {
+          weekly: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: {
+                day: { type: 'string', enum: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] },
+                off: { type: 'boolean' },
+                windows: {
+                  type: 'array',
+                  items: { type: 'object', properties: { from: { type: 'string' }, to: { type: 'string' } }, required: ['from', 'to'] },
+                },
+              },
+              required: ['day'],
+            },
+          },
+          dates: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: {
+                date: { type: 'string', format: 'date' },
+                off: { type: 'boolean' },
+                windows: {
+                  type: 'array',
+                  items: { type: 'object', properties: { from: { type: 'string' }, to: { type: 'string' } }, required: ['from', 'to'] },
+                },
+                note: { type: 'string' },
+              },
+              required: ['date'],
+            },
+          },
+        },
       },
       title: {
         type: 'string',
@@ -253,6 +312,23 @@ export const ReservationDefinitionSchema = () => {
         type: 'string',
         group: 'venue',
       },
+      // The meeting each booking gets: none, the fixed meetingLink, or its own Google Meet / Microsoft
+      // Teams / Zoom made in meetingAccount (a connected meeting account, crm/reservations/meeting-accounts;
+      // not a staff member's calendar) and, for Google and Microsoft, its calendar meetingCalendar.
+      // Not set: the fixed link when there is one.
+      meetingProvider: {
+        type: 'string',
+        enum: ['none', 'google_meet', 'teams', 'zoom', 'link'],
+        group: 'venue',
+      },
+      meetingAccount: {
+        type: 'string',
+        group: 'venue',
+      },
+      meetingCalendar: {
+        type: 'string',
+        group: 'venue',
+      },
       venue: {
         type: 'string',
         'x-control': ControlType.selectMany,
@@ -270,7 +346,7 @@ export const ReservationDefinitionSchema = () => {
       // for their address, and the visit runs On my way → Arrived → Done (reservation.visit).
       visitAt: {
         type: 'string',
-        enum: ['business', 'customer'],
+        enum: ['business', 'online', 'customer'],
         default: 'business',
         group: 'venue',
       },

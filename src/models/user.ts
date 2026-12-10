@@ -303,6 +303,18 @@ export const UserSchema = () => {
       // was write-only: nothing read it, and it drifted the moment either side
       // was written alone. See `models/user-security.ts`.
       /**
+       * Booking copies: on (the default, when unset), this person is emailed a copy of every
+       * booking they host — made, changed, moved, cancelled — and every reminder sent for it.
+       * false: none. A booking with no host goes to the owner (the business's email), unless the
+       * owner turned theirs off. Set by the person (or an owner/admin) in My calendar —
+       * POST crm/reservations/team/booking-copies.
+       */
+      bookingCopies: {
+        type: 'boolean',
+        default: true,
+        hidden: true,
+      },
+      /**
        * Open key/value store for this person, namespaced by whatever wrote it —
        * the same pattern as `company.data.meta`, but for facts that belong to a
        * user rather than the business. e.g.
