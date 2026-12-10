@@ -309,9 +309,9 @@ export const UserSchema = () => {
        * owner turned theirs off. Set by the person (or an owner/admin) in My calendar —
        * POST crm/reservations/team/booking-copies.
        */
+      // Not set = on (only false turns copies off); no default, so it stays optional in the type.
       bookingCopies: {
         type: 'boolean',
-        default: true,
         hidden: true,
       },
       /**
