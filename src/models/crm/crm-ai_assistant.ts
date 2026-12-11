@@ -31,6 +31,12 @@ export const AIAssistantSchema = () => {
         description: "This is the AI Agent's own record: its voice, speed, greeting and instructions are the AI Agent's. Created when voice is turned on for the AI Agent; one per company. Deleting it returns the AI Agent to text only and withdraws its agreement.",
         group: 'identity_name',
       },
+      phoneCaller: {
+        type: 'boolean',
+        readOnly: true,
+        description: "The assistant that makes the Phone menu's quick AI calls (Call with AI): created the first time one is placed, one per company. Each call's instructions are given when it is placed; its voice and greeting can be changed here.",
+        group: 'identity_name',
+      },
       description: {
         type: 'string',
         'x-control': ControlType.richtext,
