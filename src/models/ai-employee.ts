@@ -66,9 +66,9 @@ export const AIEmployeeSchema = () => {
         properties: {
           provider: {
             type: 'string',
-            enum: ['stub', 'session-manager', 'external'],
-            default: 'stub',
-            description: 'stub: the built-in placeholder (records what it would do, does no work). session-manager: provisioned on the session manager, which runs the agent. external: run somewhere we cannot ask; known only from its own sign-ins.',
+            enum: ['session-manager', 'external'],
+            default: 'session-manager',
+            description: 'session-manager: provisioned on the session manager, which runs the agent. external: run somewhere we cannot ask; known only from its own sign-ins.',
           },
           model: { type: 'string', description: 'Model the runtime should use, when it lets you choose.' },
         },
@@ -147,6 +147,16 @@ export const AIEmployeeSchema = () => {
           },
         },
       },
+      videoLook: {
+        type: 'object',
+        description: 'How it looks on video calls it takes (a booking type whose LiveKit call is taken by it): a face from the avatar vendor that moves its lips to its voice. Not set: it joins with its voice only.',
+        properties: {
+          vendor: { type: 'string', enum: ['tavus'], description: 'The avatar vendor (an integration: the business\'s own keys, else the platform\'s, billed per minute).' },
+          faceId: { type: 'string', description: 'The vendor\'s face (Tavus face_id, a stock face or one made in Tavus).' },
+          faceName: { type: 'string', description: 'What the face is called, for people. Set with the face.' },
+          preview: { type: 'string', description: 'The face\'s preview video address, from the vendor.' },
+        },
+      },
       voiceAgent: {
         type: 'object',
         readOnly: true,
@@ -183,7 +193,7 @@ export const AIEmployeeWorkSchema = () => {
       source: {
         type: 'string',
         enum: ['assigned', 'ping', 'direct', 'message', 'call', 'config'],
-        description: 'assigned: a record was assigned to it. ping: the platform checked in with it, so it carries on with its role on its own. direct: someone asked. message: someone wrote to it in Workspace. call: a phone call it took or made has ended — the transcript is attached, to log and follow up. config: its own setup changed (a number given or taken, its voice, instructions, access) — the facts, so it knows.',
+        description: 'assigned: a record was assigned to it. ping: the platform checked in with it, so it carries on with its role on its own. direct: someone asked. message: someone wrote to it in Workspace. call: a phone call it took or made, or a booking video call it took, has ended — the transcript is attached, to log and follow up. config: its own setup changed (a number given or taken, its voice, instructions, access) — the facts, so it knows.',
       },
       channel: {
         type: 'string',
@@ -362,7 +372,7 @@ export const AIEmployeeConfigSchema = () => {
         type: 'object',
         description: 'What a new AI employee starts with.',
         properties: {
-          runtime: { type: 'object', properties: { provider: { type: 'string', enum: ['stub', 'session-manager', 'external'] }, model: { type: 'string' } } },
+          runtime: { type: 'object', properties: { provider: { type: 'string', enum: ['session-manager', 'external'] }, model: { type: 'string' } } },
           workingHours: {
             type: 'object',
             properties: {

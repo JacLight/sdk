@@ -280,6 +280,33 @@ export const ReservationSchema = () => {
           provider: { type: 'string' },
           id: { type: 'string' },
           fallback: { type: 'object', properties: { wanted: { type: 'string' }, reason: { type: 'string' }, host: { type: 'string' } } },
+          // daily / livekit (video room per booking): the account it was made in, own | platform; the Daily room
+          // address; when it opens and closes; closedAt once cancelled; why none was made; minutes billed per call.
+          account: { type: 'string' },
+          url: { type: 'string' },
+          opensAt: { type: 'string', format: 'date-time' },
+          closesAt: { type: 'string', format: 'date-time' },
+          closedAt: { type: 'string', format: 'date-time' },
+          problem: { type: 'string' },
+          billed: { type: 'object' },
+          // LiveKit call taken by an AI employee (the type's meetingTakenBy): which one, where it is (joining |
+          // in_call | ended | taken_over | not_started), why it did not join or stopped (no_credit | no_voice |
+          // failed | avatar_failed), who took over, what was said and a short summary after the call.
+          ai: {
+            type: 'object',
+            properties: {
+              employee: { type: 'string' },
+              title: { type: 'string' },
+              state: { type: 'string', enum: ['joining', 'in_call', 'ended', 'taken_over', 'not_started'] },
+              problem: { type: 'string' },
+              startedAt: { type: 'string', format: 'date-time' },
+              endedAt: { type: 'string', format: 'date-time' },
+              takenOverBy: { type: 'string' },
+              avatar: { type: 'object', properties: { vendor: { type: 'string' }, account: { type: 'string' }, conversationId: { type: 'string' } } },
+              transcript: { type: 'array', items: { type: 'object', properties: { role: { type: 'string' }, text: { type: 'string' }, at: { type: 'string' } } } },
+              summary: { type: 'string' },
+            },
+          },
         },
       },
       // The events this booking put in staff members' connected Google / Outlook calendars.

@@ -315,10 +315,11 @@ export const ReservationDefinitionSchema = () => {
       // The meeting each booking gets: none, the fixed meetingLink, or its own Google Meet / Microsoft
       // Teams / Zoom made in meetingAccount (a connected meeting account, crm/reservations/meeting-accounts;
       // not a staff member's calendar) and, for Google and Microsoft, its calendar meetingCalendar.
-      // Not set: the fixed link when there is one.
+      // Not set: the fixed link when there is one. daily / livekit: a video room per booking on the business's own
+      // Daily / LiveKit integration, else the platform's (billed per participant minute); no account to pick.
       meetingProvider: {
         type: 'string',
-        enum: ['none', 'google_meet', 'teams', 'zoom', 'link'],
+        enum: ['none', 'google_meet', 'teams', 'zoom', 'link', 'daily', 'livekit'],
         group: 'venue',
       },
       meetingAccount: {
@@ -328,6 +329,16 @@ export const ReservationDefinitionSchema = () => {
       meetingCalendar: {
         type: 'string',
         group: 'venue',
+      },
+      // Who takes a LiveKit video call: a person (the team joins from the booking), or an AI employee (its name):
+      // it joins the room when the first guest arrives and talks in its own voice, with its video look.
+      meetingTakenBy: {
+        type: 'object',
+        group: 'venue',
+        properties: {
+          kind: { type: 'string', enum: ['person', 'ai_employee'], default: 'person' },
+          employee: { type: 'string' },
+        },
       },
       venue: {
         type: 'string',
