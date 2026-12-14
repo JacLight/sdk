@@ -87,6 +87,25 @@ const OrderItemSchema = {
         },
       },
     },
+    // Warranty: the ID of each unit sold, typed at the sale (whatever the business uses —
+    // serial, IMEI, own tag), and the coverage the server sets when the customer takes it.
+    itemIds: {
+      type: 'array',
+      title: 'Item IDs',
+      description: 'The ID of each unit sold on this line — whatever is typed. One per unit.',
+      items: { type: 'string' },
+    },
+    warranty: {
+      type: 'object',
+      readOnly: true,
+      description:
+        "Set by the server when the customer takes the item (delivered or picked up): the product's warranty months at that moment, and the dates it runs.",
+      properties: {
+        months: { type: 'number' },
+        start: { type: 'string', format: 'date-time' },
+        end: { type: 'string', format: 'date-time' },
+      },
+    },
     // Rental-specific
     rentalId: { type: 'string', description: 'Reference to sf_rental record' },
     startDate: { type: 'string', format: 'date-time' },
@@ -290,6 +309,11 @@ export const SFOrderSchema = () => {
       // alias is just a label for fast eyeball lookup on the floor or POS.
       alias: {
         type: 'string',
+      },
+      po: {
+        type: 'string',
+        title: 'Purchase Order',
+        description: "The buyer's PO number, entered at checkout when paying later or asking for a quote.",
       },
       number: {
         type: 'string',

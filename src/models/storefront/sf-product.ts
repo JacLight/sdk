@@ -234,6 +234,13 @@ export const SFProductSchema = () => {
         type: 'string',
         group: 'stock',
       },
+      warrantyMonths: {
+        type: 'number',
+        minimum: 0,
+        title: 'Warranty (months)',
+        description:
+          'How long the warranty lasts. It starts when the customer takes the item (delivered or picked up); until then the item is the business\'s. Empty or 0 = no warranty.',
+      },
       discount: {
         type: 'string',
         group: 'discount',

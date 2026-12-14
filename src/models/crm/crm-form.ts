@@ -247,6 +247,12 @@ export const FormSchema = () => {
           type: 'string',
         },
       },
+      sendReceipt: {
+        type: 'boolean',
+        default: true,
+        title: 'Send a receipt to the person who submitted',
+        description: 'Off: the built-in "Form Submission Received" email is not sent for this form. Templates set on this form are still sent.',
+      },
       emailTemplate: {
         collapsible: true,
         type: 'string',

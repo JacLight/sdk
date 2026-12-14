@@ -700,6 +700,15 @@ export const SettingSchema = () => {
             description:
               "'passcode' (recommended) = employee ID + 6-digit pin (two-factor). 'instant' = employee ID / card only, no pin (single factor, fastest).",
           },
+          signInLinkMinutes: {
+            type: 'number',
+            default: 15,
+            group: 'passcodeLogin',
+            minimum: 5,
+            maximum: 10080,
+            title: 'Sign-in link lifetime (minutes)',
+            description: 'How long an emailed or texted sign-in link works. 15 minutes unless changed; from 5 minutes to 7 days (10080).',
+          },
           enableTwoFactorForUsers: {
             type: 'boolean',
             default: false,
@@ -717,12 +726,27 @@ export const SettingSchema = () => {
             group: '2fa',
           },
           twoFactorMethods: {
-            type: 'array',
-            items: {
-              type: 'string',
-              enum: ['email', 'authenticator', 'sms'],
+            type: 'object',
+            properties: {
+              email: {
+                type: 'boolean',
+                group: '2fa',
+                default: true,
+                description: 'Enable email as a 2FA method',
+              },
+              authenticator: {
+                type: 'boolean',
+                group: '2fa',
+                default: true,
+                description: 'Enable authenticator app as a 2FA method',
+              },
+              sms: {
+                type: 'boolean',
+                group: '2fa',
+                default: false,
+                description: 'Enable SMS as a 2FA method (may incur additional costs)',
+              },
             },
-            default: ['email', 'authenticator'],
             description: 'Available 2FA methods. SMS incurs additional costs.',
           },
           enableNewDeviceAuthentication: {
