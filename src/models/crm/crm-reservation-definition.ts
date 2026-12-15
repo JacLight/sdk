@@ -132,6 +132,14 @@ export const ReservationDefinitionSchema = () => {
         type: 'boolean',
         group: 'title',
       },
+      // Off unless switched on: a fully booked time or day is simply not offered.
+      waitlist: {
+        type: 'boolean',
+        title: 'Offer a waitlist',
+        description:
+          'When a time is fully booked, let people ask to be told if it opens. Off: fully booked times are not shown.',
+        default: false,
+      },
       image: FileInfoSchema(),
       description: {
         type: 'string',

@@ -25,8 +25,26 @@ export const PostProgressSchema = () =>
       lastActiveAt: { type: 'string', format: 'date-time', description: 'When the person last used the post (read, sent, watched).' },
       source: {
         type: 'object',
-        description: 'Where it came from when it was bought: the order and the product.',
-        properties: { orderId: { type: 'string' }, product: { type: 'string' } },
+        description: 'Where it came from when it was bought: the order and the product; for a place a buyer sent, who sent it and when.',
+        properties: {
+          orderId: { type: 'string' },
+          product: { type: 'string' },
+          sentBy: { type: 'string', description: 'A place sent by its buyer: the buyer\'s email.' },
+          from: { type: 'string', description: 'The buyer\'s name, as the email named them.' },
+          sentAt: { type: 'string', format: 'date-time' },
+        },
+      },
+      givenTo: { type: 'string', description: 'The buyer\'s own place, sent on to someone else (their email); this record is then withdrawn.' },
+      givenAt: { type: 'string', format: 'date-time' },
+      takenBack: {
+        type: 'object',
+        description: 'A place its buyer took back before it was started: withdrawn, and the place is the buyer\'s to send again.',
+        properties: { by: { type: 'string' }, at: { type: 'string', format: 'date-time' } },
+      },
+      decision: {
+        type: 'object',
+        description: 'A course whose buyer decides (course.buyerDecides): the buyer\'s pass or fail for this person, once every page before the certificate is done. Passed opens the certificate.',
+        properties: { status: { type: 'string', enum: ['passed', 'failed'] }, by: { type: 'string' }, at: { type: 'string', format: 'date-time' }, note: { type: 'string' } },
       },
       progress: {
         type: 'object',
@@ -51,6 +69,11 @@ export const PostProgressSchema = () =>
               type: 'object',
               description: 'Passed by staff without the person doing it: counts as done, approved and scored for what it opens.',
               properties: { by: { type: 'string' }, at: { type: 'string', format: 'date-time' }, note: { type: 'string' } },
+            },
+            hold: {
+              type: 'object',
+              description: 'A certificate page held for the buyer\'s decision (course.buyerDecides, a place the buyer sent): shut until they pass the person.',
+              properties: { by: { type: 'string', description: 'The buyer\'s email.' } },
             },
             answerRef: { type: 'string', description: 'datatype/sk of the record the page saved (form answer, upload).' },
             tries: { type: 'number', description: 'A scored page: how many times its answers were marked.' },

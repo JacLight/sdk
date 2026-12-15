@@ -164,6 +164,34 @@ export const EmployeePayrollProfileSchema = () => {
         collapsible: true,
         items: PayrollDeductionSetupSchema(),
       },
+      // Paid on every regular run without typing it (a stipend, an allowance): an earning type's code
+      // and an amount per pay, week or month, which payroll turns into the period's share.
+      standingEarnings: {
+        type: 'array',
+        collapsible: true,
+        items: {
+          type: 'object',
+          properties: {
+            code: { type: 'string' },
+            amount: { type: 'number' },
+            per: { type: 'string', enum: ['pay', 'week', 'month'], default: 'pay' },
+          },
+          required: ['code', 'amount'],
+        },
+      },
+      // Commission as a share of an amount typed on each run (30% of subscriptions, 20% of profit).
+      commissionRates: {
+        type: 'array',
+        collapsible: true,
+        items: {
+          type: 'object',
+          properties: {
+            label: { type: 'string' },
+            percent: { type: 'number' },
+          },
+          required: ['label', 'percent'],
+        },
+      },
       overtimeEligible: { type: 'boolean', default: true },
       overtimeRate: {
         type: 'number',

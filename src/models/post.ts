@@ -370,6 +370,11 @@ export const PostSchema = () => {
             default: 'sidebar',
             description: 'How the player shows it: `sidebar` lists the outline beside the content (courses, training); `steps` shows one step at a time (applications, multi-stage forms).',
           },
+          buyerDecides: {
+            type: 'boolean',
+            default: false,
+            description: 'Places bought on it: the buyer passes or fails each person they sent one to, once they finish; passed issues the certificate. Off: certificates follow the course alone.',
+          },
           navigation: {
             type: 'string',
             enum: ['sidebar', 'top', 'none'],
