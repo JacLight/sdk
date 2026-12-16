@@ -84,7 +84,10 @@ export const getSiteFeatureList = (): SiteFeatureEntry[] => {
     {
       value: 'blog',
       icon: 'Newspaper',
-      pages: [{ ...MAIN, default: 'blog' }],
+      pages: [
+        { key: MAIN_FEATURE_PAGE, label: 'Blog page', hint: 'Every post is listed on this page.', default: 'blog' },
+        { key: 'post', label: 'Post page', hint: 'One post shows on this page, at /page/post — links and the sitemap use it.' },
+      ],
       label: 'Blog',
       description: 'Enable blog function on your site',
       enable: true,
