@@ -110,6 +110,7 @@ export const LeadSchema = () => {
           'event',
           'partner',
           'prospecting',
+          'booking',
           'other',
         ],
         group: 'source',
