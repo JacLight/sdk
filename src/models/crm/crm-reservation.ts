@@ -106,6 +106,8 @@ export const ReservationSchema = () => {
       // For targetType='pipeline' — workflow + current stage.
       workflowName: { type: 'string', group: 'target' },
       currentStageId: { type: 'string', group: 'target' },
+      // The lead this booking was made for (the lead's Book action). Staff only; the lead's history records the booking.
+      leadId: { type: 'string', hidden: true, group: 'target' },
       // How the reservation got into the system. Drives queue-UI filters and
       // can be branched on by workflow stages (e.g., walk-in jumps the
       // confirmation stage). Default 'online' for self-service flows.

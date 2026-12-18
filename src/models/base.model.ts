@@ -114,7 +114,8 @@ export interface BaseModelHandling {
   doneAt?: string;
   /** What was done (done) or why nothing was (no_action). */
   outcome?: string;
-  history?: { status: BaseModelHandlingStatus; by?: string; byName?: string; at: string; note?: string }[];
+  /** `assignedBy` is set when it was handed to `by` rather than taken: who gave it. */
+  history?: { status: BaseModelHandlingStatus; by?: string; byName?: string; at: string; note?: string; assignedBy?: string; assignedByName?: string }[];
 }
 
 export interface BaseModelStats {
