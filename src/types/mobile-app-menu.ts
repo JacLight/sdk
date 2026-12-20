@@ -50,7 +50,7 @@ const section = (id: string, title: string, items: [string, string, MobileMenuTi
 });
 
 // Route families, read from appmint_mobile lib/services/*.dart.
-const INBOX_API = ['/crm/inbox', '/crm/communications/all', '/sync/social-activities'];
+const INBOX_API = ['/crm/inbox', '/crm/communications', '/sync/social-activities', '/notice', '/handling'];
 const PHONE_API = ['/phone', '/crm/communications/calls', '/crm/communications/recordings', '/crm/communications/all', '/crm/inbox/update'];
 const SMS_API = ['/crm/communications/sms', '/crm/communications/all', '/crm/inbox/update'];
 const CHAT_API = ['/chat'];
@@ -86,6 +86,8 @@ export const MOBILE_APP_MENU: MobileMenuSection[] = [
     ['take_payment', 'Take payment', 'maker', [...PAYMENT_API, '/storefront/order']],
     // A technician's own visits at customers' addresses: on the way, arrived, done, get paid.
     ['jobs', 'My jobs', 'everyone', ['/crm/reservations/team']],
+    ['orders', 'Orders', 'maker', ['/storefront/order', '/handling']],
+    ['invoices', 'Invoices', 'maker', ['/storefront/invoices', '/storefront/products']],
   ]),
   section('crm', 'CRM', [
     // Moved from businessmade 2026-12; LEGACY_MOBILE_PATHS maps the old path.
@@ -95,6 +97,9 @@ export const MOBILE_APP_MENU: MobileMenuSection[] = [
     ['contacts', 'Contacts', 'maker', JOURNEY_API],
     ['leads', 'Leads', 'maker', ['/crm/leads', ...JOURNEY_API]],
     ['support', 'Support', 'maker', ['/crm/tickets', ...JOURNEY_API]],
+    ['forms', 'Forms', 'maker', ['/crm/forms', '/handling']],
+    ['broadcasts', 'Broadcasts', 'manager', ['/broadcast']],
+    ['courses', 'Courses', 'maker', ['/content-studio']],
   ]),
   // Every event screen runs on one API family, so event features are gated
   // together: any granted event item opens /events.
@@ -113,6 +118,7 @@ export const MOBILE_APP_MENU: MobileMenuSection[] = [
   section('system', 'System', [['devices', 'Devices', 'admin']]),
   section('team', 'Workspaces & AI', [
     ['workspaces', 'Workspaces', 'everyone', ['/workspace']],
+    ['my_calendar', 'My calendar', 'everyone', ['/crm/reservations/team', '/crm/reservations/create', '/crm/reservations/update', '/crm/reservations/delete']],
     ['ai_employees', 'AI employees', 'manager', ['/ai-employees']],
     ['approvals', 'Approvals', 'manager', ['/approval/tray', '/approval/history', '/approval/task']],
   ]),

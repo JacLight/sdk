@@ -66,6 +66,15 @@ export const StowboListingSchema = () => {
           placeName: { type: 'string', group: 'location-place' },
         },
       },
+      // The zone the venue's clock runs on. Stay times are kept as the venue's wall clock
+      // ("2026-08-27T20:00", no zone); messages name this zone after them. A unit inside a
+      // venue takes its venue's zone; empty everywhere falls back to the business's zone.
+      timezone: {
+        type: 'string',
+        maxLength: 64,
+        title: 'Time zone',
+        description: 'IANA time zone of this place, e.g. "America/Chicago". Times in messages are written in it.',
+      },
 
       accessHours: {
         type: 'string',
