@@ -45,6 +45,23 @@ export const SettingSchema = () => {
         title: 'Default SMS Number',
         group: 'system-info',
       },
+      // Notification email (Email Accounts › Notification email): the ONE address the business's notices
+      // (orders, bookings, form copies, mail to its customers) go out from — on its own domain or just one
+      // address, verified on Amazon SES for the business, with a verified bounce address. Platform notices
+      // never use it.
+      noticeEmail: {
+        type: 'object',
+        title: 'Notification Email',
+        group: 'system-info',
+        properties: {
+          enabled: { type: 'boolean' },
+          mode: { type: 'string', enum: ['domain', 'address'], title: 'Send from' },
+          domain: { type: 'string', title: 'Domain' },
+          fromAddress: { type: 'string', format: 'email', title: 'From address' },
+          fromName: { type: 'string', title: 'From name' },
+          bounceAddress: { type: 'string', format: 'email', title: 'Bounce address' },
+        },
+      },
       emails: {
         type: 'array',
         items: {

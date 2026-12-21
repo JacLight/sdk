@@ -206,6 +206,29 @@ export const SiteSchema = () => {
         layoutGroup: 'settings',
         group: 'login',
       },
+      // The platform's "Your account is approved" email after a held sign-up is approved. Off: the
+      // business sends its own welcome (an automation) and the customer gets only that one.
+      signupApprovedEmail: {
+        type: 'boolean',
+        title: 'Email customers when approved',
+        description: 'Send the "Your account is approved" email, with a button that signs them straight in. Off when you send your own welcome email.',
+        default: true,
+        layoutGroup: 'settings',
+        group: 'login',
+      },
+      // Confirming a customer's email and phone with a code. Ask: My Account asks until it is done.
+      // Required: no session until the code is in (sign-in answers with a challenge). Opening an
+      // emailed sign-in link or a texted code counts as confirming that address.
+      signupVerification: {
+        type: 'object',
+        title: 'Customer verification',
+        layoutGroup: 'settings',
+        group: 'login',
+        properties: {
+          email: { type: 'string', title: 'Email', enum: ['off', 'ask', 'required'], default: 'off' },
+          phone: { type: 'string', title: 'Phone', enum: ['off', 'ask', 'required'], default: 'off' },
+        },
+      },
       // How customers sign in on this site. Left unset: password and email link, as before.
       // Google and GitHub use the business's own sign-in app (the GoogleSignIn / GitHubSignIn
       // integration); switched on here, their button shows on this site's sign-in page.
