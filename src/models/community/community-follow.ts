@@ -39,6 +39,15 @@ export const CommunityFollowSchema = () => {
         default: 'person',
       },
 
+      status: {
+        type: 'string',
+        enum: ['active', 'pending', 'declined'],
+        default: 'active',
+        description: 'pending: a follow request to a private account, waiting for approval',
+      },
+      requestedAt: { type: 'string', format: 'date-time' },
+      approvedAt: { type: 'string', format: 'date-time' },
+
       // Preferences
       muted: { type: 'boolean', default: false, title: 'Mute notifications' },
       notifyOnPost: { type: 'boolean', default: true },

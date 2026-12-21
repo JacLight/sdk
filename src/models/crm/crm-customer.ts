@@ -50,6 +50,13 @@ export const CustomerSchema = () => {
         unique: true,
         group: 'identity',
       },
+      handle: {
+        type: 'string',
+        unique: true,
+        group: 'identity',
+        pattern: '^[a-z0-9_]{3,30}$',
+        description: 'Public @handle in the community (lower-case letters, digits, _). Unique in the org; set by the member.',
+      },
       phone: {
         type: 'string',
         group: 'identity',
@@ -457,6 +464,19 @@ export const CustomerSchema = () => {
             default: false,
             description: 'Opt-in to be visible in networking features',
           },
+          privateAccount: {
+            type: 'boolean',
+            default: false,
+            description: 'Private account: following needs the member\'s approval and only followers see their posts',
+          },
+          hideFromSearch: {
+            type: 'boolean',
+            default: false,
+            description: 'Leave this member out of people search and suggestions',
+          },
+          handleChangedAt: { type: 'string', format: 'date-time', hideIn: ['form'] },
+          previousHandle: { type: 'string', hideIn: ['form'] },
+          previousHandleUntil: { type: 'string', format: 'date-time', hideIn: ['form'] },
           headline: {
             type: 'string',
             maxLength: 150,
