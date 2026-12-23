@@ -243,6 +243,16 @@ export const CompanySchema = () => {
           'deleted',
         ],
       },
+      /** Set when the platform blocked the business: nobody signs in, nothing runs or is sent. Its data is kept. */
+      blocked: {
+        type: 'object',
+        readOnly: true,
+        properties: {
+          at: { type: 'string', format: 'date-time' },
+          by: { type: 'string' },
+          reason: { type: 'string' },
+        },
+      },
       interest: {
         type: 'string',
         'x-control': ControlType.selectMany,
