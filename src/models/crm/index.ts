@@ -33,6 +33,7 @@ export * from './crm-benefit';
 export * from './crm-benefit-enrollment';
 export * from './crm-promotion';
 export * from './crm-subscriber';
+export * from './crm-email-block';
 export * from './crm-merchant-customer';
 export * from './crm-affiliate-program';
 export * from './crm-affiliate';

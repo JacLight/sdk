@@ -30,6 +30,8 @@ export enum DataType {
   access_policy = 'access_policy',
   access_group = 'access_group',
   email_account = 'email_account',
+  // An address (or @domain) no email goes to: it bounced, or the person reported spam.
+  email_block = 'email_block',
   ai_assistant= 'ai_assistant',
   ai_employee = 'ai_employee',
   ai_employee_work = 'ai_employee_work',

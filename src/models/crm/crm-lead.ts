@@ -385,6 +385,23 @@ export const LeadSchema = () => {
         group: 'flags',
         default: false,
       },
+      mergedFrom: {
+        type: 'array',
+        hidden: true,
+        description:
+          'The leads merged into this one. What brought each of them in (a Facebook answer, a social author) still finds this lead, so a sync does not make it again. Written by the server only.',
+        items: {
+          type: 'object',
+          properties: {
+            id: { type: 'string' },
+            source: { type: 'string' },
+            sourceId: { type: 'string' },
+            socialAuthorId: { type: 'string' },
+            at: { type: 'string', format: 'date-time' },
+            by: { type: 'string' },
+          },
+        },
+      },
 
       // Activity Tracking
       activities: {
